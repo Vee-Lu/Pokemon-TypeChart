@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "poketypes",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "typechart", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}
