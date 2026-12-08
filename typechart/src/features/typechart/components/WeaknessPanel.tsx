@@ -65,8 +65,13 @@ export default function WeaknessPanel({
   const none = weaknesses.x4.length === 0 && weaknesses.x2.length === 0;
 
   return (
-    <div className="screen-bezel rounded-xl p-3 pb-4 sm:p-4 sm:pb-5">
-      <div className="mb-2 flex justify-center gap-3" aria-hidden>
+    <div className="screen-bezel relative rounded-xl px-3 py-4 sm:px-4 sm:py-5">
+      {/* Dots sit centred inside the top padding so the top border band
+          matches the bottom one instead of adding extra height. */}
+      <div
+        className="absolute inset-x-0 top-0 flex h-4 items-center justify-center gap-3 sm:h-5"
+        aria-hidden
+      >
         <span className="h-2 w-2 rounded-full bg-[#dc0a2d]" />
         <span className="h-2 w-2 rounded-full bg-[#dc0a2d]" />
       </div>
