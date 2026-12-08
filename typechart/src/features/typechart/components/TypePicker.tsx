@@ -4,51 +4,25 @@ import { MotionConfig, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { TYPE_NAMES, type RelationsMap, type TypeName } from "@/lib/types";
 import { getWeaknesses } from "@/lib/weaknesses";
+import { IndicatorLights, Lens } from "./DexLights";
 import TypeCard from "./TypeCard";
 import WeaknessPanel from "./WeaknessPanel";
 
 const MAX_SELECTED = 2;
 
-/** The small coloured lights next to the lens. */
-function IndicatorLights({
-  active,
-  x4,
-  x2,
-}: {
-  active: boolean;
-  x4: boolean;
-  x2: boolean;
-}) {
-  const lights = [
-    { color: "#ff3b3b", on: x4, label: "4× weakness found" },
-    { color: "#ffd93b", on: x2, label: "2× weakness found" },
-    { color: "#4bd66b", on: active && !x4 && !x2, label: "No weaknesses" },
-  ];
-  return (
-    <div className="flex gap-2 self-start pt-1">
-      {lights.map((l) => (
-        <motion.span
-          key={l.color}
-          title={l.label}
-          className="indicator-light block h-4 w-4 rounded-full sm:h-5 sm:w-5"
-          style={{ background: l.color }}
-          animate={{ opacity: l.on ? 1 : 0.35, scale: l.on ? 1 : 0.9 }}
-          transition={{ duration: 0.25 }}
-        />
-      ))}
-    </div>
-  );
-}
-
 export default function TypePicker({ relations }: { relations: RelationsMap }) {
   const [selected, setSelected] = useState<TypeName[]>([]);
+  // Bumped on every type click so the lens blinks each time.
+  const [lensPulse, setLensPulse] = useState(0);
 
-  const toggle = (type: TypeName) =>
+  const toggle = (type: TypeName) => {
+    setLensPulse((n) => n + 1);
     setSelected((prev) => {
       if (prev.includes(type)) return prev.filter((t) => t !== type);
       // A third pick replaces the oldest one.
       return [...prev, type].slice(-MAX_SELECTED);
     });
+  };
 
   const weaknesses = useMemo(
     () => getWeaknesses(relations, selected),
@@ -66,14 +40,7 @@ export default function TypePicker({ relations }: { relations: RelationsMap }) {
       >
         {/* Top bar: lens, lights and title. */}
         <div className="flex items-center gap-3 sm:gap-4">
-          <motion.div
-            key={selected.join("-")}
-            aria-hidden
-            className="lens h-14 w-14 shrink-0 rounded-full sm:h-20 sm:w-20"
-            initial={{ filter: "brightness(1.8)" }}
-            animate={{ filter: "brightness(1)" }}
-            transition={{ duration: 0.6 }}
-          />
+          <Lens lit={hasSelection} pulse={lensPulse} />
           <IndicatorLights
             active={hasSelection}
             x4={weaknesses.x4.length > 0}
