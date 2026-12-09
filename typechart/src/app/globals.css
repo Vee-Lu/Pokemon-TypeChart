@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fredoka), var(--font-nunito), sans-serif;
+  --font-display: var(--font-russo), var(--font-nunito), sans-serif;
   --font-pixel: var(--font-pixelify), ui-monospace, monospace;
 }
 
