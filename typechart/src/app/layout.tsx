@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito, Pixelify_Sans } from "next/font/google";
+import { Nunito, Pixelify_Sans, Russo_One } from "next/font/google";
 import "./globals.css";
 
-const display = Fredoka({
-  variable: "--font-fredoka",
+const display = Russo_One({
+  variable: "--font-russo",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "400",
 });
 
 const body = Nunito({
